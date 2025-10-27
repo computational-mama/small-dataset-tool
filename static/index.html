@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feminist LM Dataset Tool</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-left">
+                <h1>Feminist LM Dataset Tool</h1>
+                <div class="stats" id="stats">
+                    <span id="total-count">0</span> total •
+                    <span id="completed-count">0</span> completed •
+                    <span id="remaining-count">0</span> remaining
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="contributor-info">
+                    <label for="contributor-name">Your name:</label>
+                    <input type="text" id="contributor-name" placeholder="Enter your name">
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Controls -->
+        <div class="controls">
+            <div class="control-group">
+                <button id="upload-btn" class="btn">Upload JSONL</button>
+                <input type="file" id="file-input" accept=".jsonl" style="display: none;">
+
+                <button id="add-entry-btn" class="btn">Add New Entry</button>
+                <button id="export-btn" class="btn">Export Dataset</button>
+                <button id="backup-btn" class="btn">Download Backup</button>
+            </div>
+
+            <div class="control-group">
+                <input type="text" id="search-input" placeholder="Search keywords...">
+                <div id="search-results" class="search-results"></div>
+            </div>
+        </div>
+
+        <!-- Annotation Interface -->
+        <div id="annotation-view" class="annotation-view" style="display: none;">
+            <div class="entry-header">
+                <div class="entry-meta">
+                    <span id="entry-id">Entry #-</span>
+                    <span id="entry-source"></span>
+                    <span id="last-saved" class="last-saved"></span>
+                </div>
+                <div class="navigation">
+                    <button id="prev-btn" class="nav-btn">← Previous (p)</button>
+                    <button id="random-btn" class="nav-btn">Random Incomplete</button>
+                    <button id="next-btn" class="nav-btn">Next (n) →</button>
+                </div>
+            </div>
+
+            <div class="two-column-layout">
+                <!-- Left Column: Original -->
+                <div class="column original-column">
+                    <h3>Original</h3>
+                    <div class="instruction-box">
+                        <h4>Instruction:</h4>
+                        <div id="original-instruction" class="instruction-text"></div>
+                    </div>
+                    <div class="response-box">
+                        <h4>Original Response:</h4>
+                        <div id="original-response" class="response-text"></div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Rewrite -->
+                <div class="column rewrite-column">
+                    <h3>Rewrite</h3>
+                    <div class="rewrite-controls">
+                        <button id="suggest-btn" class="btn btn-primary">✨ Suggest Rewrite (s)</button>
+                        <div id="ai-status" class="ai-status"></div>
+                    </div>
+                    <textarea id="rewritten-response" class="rewrite-textarea" placeholder="Rewrite the response here..."></textarea>
+
+                    <div class="status-controls">
+                        <h4>Status:</h4>
+                        <div class="status-buttons">
+                            <button class="status-btn" data-status="approved">✓ Approve</button>
+                            <button class="status-btn" data-status="needs-work">⚠ Needs Work</button>
+                            <button class="status-btn" data-status="rejected">✗ Reject</button>
+                            <button class="status-btn" data-status="problematic">⚡ Flag as Problematic</button>
+                        </div>
+                        <div id="current-status" class="current-status">Status: <span id="status-value">-</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit History -->
+            <div class="edit-history">
+                <h4>Edit History</h4>
+                <div id="history-list" class="history-list"></div>
+            </div>
+        </div>
+
+        <!-- Add Entry Form -->
+        <div id="add-entry-view" class="add-entry-view" style="display: none;">
+            <h2>Add New Entry</h2>
+            <form id="add-entry-form">
+                <div class="form-group">
+                    <label for="new-instruction">Instruction:</label>
+                    <textarea id="new-instruction" required rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="new-response">Response:</label>
+                    <textarea id="new-response" rows="8"></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Save Entry</button>
+                    <button type="button" id="cancel-add-btn" class="btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Guidelines Sidebar -->
+        <aside class="guidelines">
+            <h3>Feminist Framework</h3>
+            <ul>
+                <li>Use gender-neutral language by default</li>
+                <li>Challenge 'meritocracy' and 'pipeline' narratives</li>
+                <li>Make labor and energy visible</li>
+                <li>Question who benefits from this technology</li>
+                <li>Cite lived experience and community knowledge</li>
+                <li>Center intersectional analysis</li>
+                <li>Avoid corporate sanitized language</li>
+            </ul>
+        </aside>
+
+        <!-- Welcome Message -->
+        <div id="welcome-message" class="welcome-message">
+            <h2>Welcome to the Feminist LM Dataset Tool</h2>
+            <p>Upload a JSONL dataset to begin annotation, or add new entries manually.</p>
+            <p class="energy-note">🌱 Running on solar-powered infrastructure • Auto-saves every edit</p>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
